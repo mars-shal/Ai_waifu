@@ -475,33 +475,33 @@ const speak = async (index) => {
     <Toaster />
     <!-- Main App -->
     <ScrollArea
-      class="bg-[url('/background.png')] bg-cover bg-zinc-900 flex-col overflow-none flex justify-center item-center"
+      class="bg-cover bg-zinc-900 flex-col overflow-none flex justify-center item-center"
     >
       <!-- Setup Modal -->
       <div
-        class="bg-[url('/background.png')] transition-all bg-cover bg-no-repeat"
+        class="bg-[#101010] transition-all bg-cover bg-no-repeat"
         :class="[
           ' absolute place-items-center z-50 w-dvw h-dvh justify-center gap-5 items-center flex-col md:p-6 p-7',
           modal_state ? 'flex' : 'hidden',
         ]"
       >
-        <div class="bg-white p-7 rounded-sm w-120 text-black">
+        <div class="bg-transparent border-2 border-white/50  p-7 rounded-sm w-120 text-white">
           <h1 class="font-black text-left text-5xl w-full mt-5 mb-10">Create A Companion</h1>
           <div class="grid w-full items-center gap-4 mt-3">
             <Input
               v-model="name"
               placeholder="Name"
-              class="border-black p-5 focus-visible:border-black border-2 focus-visible:ring-0"
+              class="border-white/50 text-white p-5 focus-visible:border-white/50 border-2 focus-visible:ring-0"
             />
           </div>
 
           <div class="dropdowns gap-2 mt-4 flex flex-wrap">
             <DropdownMenu>
               <DropdownMenuTrigger
-                class="text-black border-black border-2 rounded-sm p-3 w-full sm:w-fit"
+                class="text-white border-white/50 border-2 rounded-sm p-3 w-full sm:w-fit"
                 >Personality Type</DropdownMenuTrigger
               >
-              <DropdownMenuContent class="bg-white text-black border-black">
+              <DropdownMenuContent class="bg-[#101010] text-white border-white/50">
                 <DropdownMenuLabel>Personality</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuRadioGroup v-model="personality">
@@ -515,10 +515,10 @@ const speak = async (index) => {
 
             <DropdownMenu>
               <DropdownMenuTrigger
-                class="text-black border-black border-2 rounded-sm p-3 w-full sm:w-fit"
+              class="text-white border-white/50 border-2 rounded-sm p-3 w-full sm:w-fit"
                 >Country</DropdownMenuTrigger
               >
-              <DropdownMenuContent class="bg-white text-black border-black">
+              <DropdownMenuContent class="bg-[#101010] text-white border-white/50">
                 <DropdownMenuLabel>Select Country</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuRadioGroup v-model="country">
@@ -529,47 +529,16 @@ const speak = async (index) => {
                   <DropdownMenuRadioItem value="Japan">Japan</DropdownMenuRadioItem>
                   <DropdownMenuRadioItem value="France">France</DropdownMenuRadioItem>
                   <DropdownMenuRadioItem value="Nigeria">Nigeria</DropdownMenuRadioItem>
-                  <!-- <DropdownMenuRadioItem value="Australia">Australia</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="Brazil">Brazil</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="India">India</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="China">China</DropdownMenuRadioItem>
 
-                  <DropdownMenuRadioItem value="Austria">Austria</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="Belgium">Belgium</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="Czech Republic"
-                    >Czech Republic</DropdownMenuRadioItem
-                  > -->
-                  <!-- <DropdownMenuRadioItem value="Denmark">Denmark</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="Finland">Finland</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="Iceland">Iceland</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="Ireland">Ireland</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="Italy">Italy</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="Mexico">Mexico</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="Netherlands">Netherlands</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="New Zealand">New Zealand</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="Norway">Norway</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="Poland">Poland</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="Portugal">Portugal</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="Russia">Russia</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="Singapore">Singapore</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="South Africa">South Africa</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="South Korea">South Korea</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="Spain">Spain</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="Sweden">Sweden</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="Switzerland">Switzerland</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="Turkey">Turkey</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="United Arab Emirates"
-                    >United Arab Emirates</DropdownMenuRadioItem
-                  > -->
                 </DropdownMenuRadioGroup>
               </DropdownMenuContent>
             </DropdownMenu>
             <DropdownMenu>
               <DropdownMenuTrigger
-                class="text-black border-black border-2 rounded-sm p-3 w-full sm:w-fit"
+              class="text-white border-white/50 border-2 rounded-sm p-3 w-full sm:w-fit"
                 >Locale</DropdownMenuTrigger
               >
-              <DropdownMenuContent class="bg-white text-black border-black">
+              <DropdownMenuContent class="bg-[#101010] text-white border-white/50">
                 <DropdownMenuLabel>Select Language</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuRadioGroup v-model="language">
@@ -581,10 +550,10 @@ const speak = async (index) => {
             </DropdownMenu>
             <DropdownMenu>
               <DropdownMenuTrigger
-                class="text-black border-black border-2 rounded-sm p-3 w-full sm:w-fit"
+              class="text-white border-white/50 border-2 rounded-sm p-3 w-full sm:w-fit"
                 >Roleplay</DropdownMenuTrigger
               >
-              <DropdownMenuContent class="bg-white text-black border-black">
+              <DropdownMenuContent class="bg-[#101010] text-white border-white/50">
                 <DropdownMenuLabel>Relationship</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuRadioGroup v-model="relationship">
@@ -605,10 +574,10 @@ const speak = async (index) => {
             </DropdownMenu>
             <DropdownMenu>
               <DropdownMenuTrigger
-                class="text-black border-black border-2 rounded-sm p-3 w-full sm:w-fit"
+              class="text-white border-white/50 border-2 rounded-sm p-3 w-full sm:w-fit"
                 >Gender</DropdownMenuTrigger
               >
-              <DropdownMenuContent class="bg-white text-black border-black">
+              <DropdownMenuContent class="bg-[#101010] text-white border-white/50">
                 <DropdownMenuLabel>Gender</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuRadioGroup v-model="gender">
@@ -619,10 +588,11 @@ const speak = async (index) => {
             </DropdownMenu>
           </div>
 
+
           <Button
             @click="createWaifu"
             :disabled="loading"
-            class="w-full bg-transparent border hover:bg-white transition-all border-black p-5 mt-5 text-black"
+            class="w-full bg-transparent border hover:bg-transparent transition-all border-white/50 p-5 mt-5 text-white"
           >
             {{ loading ? '' : 'Create Your Dream For Free' }}
             <DotLottieVue
@@ -641,20 +611,20 @@ const speak = async (index) => {
           modal_state ? '' : '',
         ]"
       >
-        <div class="flex-1 xl:flex hidden justify-center p-7 place-items-center">
+        <div class="flex-1 xl:flex hidden rounded justify-center p-7 place-items-center">
           <div
-            class="info w-full justify-center flex flex-col gap-10 h-full bg-zinc-950/90 p-5 pt-10 border-1 border-white rounded-sm"
+            class="info w-full justify-center flex flex-col gap-10 h-full bg-zinc-950/90 p-5 pt-10 border-1 border-white/70 rounded-xl"
           >
             <h1 class="text-6xl font-bold capitalize">{{ name }}</h1>
             <div class="tabs flex-col gap-4 flex">
-              <span class="p-2 rounded block border-2 border-white"
+              <span class="p-2 rounded block border-2 border-white/50"
                 >Personality - {{ personality }}</span
               >
-              <span class="p-2 rounded block border-2 border-white"
+              <span class="p-2 rounded block border-2 border-white/50"
                 >Relationship - {{ relationship }}</span
               >
-              <span class="p-2 rounded block border-2 border-white">Gender - {{ gender }}</span>
-              <span class="p-2 rounded block border-2 border-white"
+              <span class="p-2 rounded block border-2 border-white/50">Gender - {{ gender }}</span>
+              <span class="p-2 rounded block border-2 border-white/50"
                 >Country - {{ country }} / {{ language }}</span
               >
             </div>
@@ -672,7 +642,7 @@ const speak = async (index) => {
                     </DialogDescription>
                   </DialogHeader>
 
-                  <DialogFooter> <button :click="signout">Sign Out</button> </DialogFooter>
+                  <DialogFooter> <button @click="signout">Sign Out</button> </DialogFooter>
                 </DialogContent>
               </Dialog>
               <Dialog>
@@ -689,7 +659,7 @@ const speak = async (index) => {
                   </DialogHeader>
 
                   <DialogFooter
-                    ><button @click="endchat">End Chat</button>
+                    ><button @click="endChat">End Chat</button>
                     <Separator orientation="vertical" />
                     <button @click="support">Support Developer</button>
                   </DialogFooter>
@@ -715,7 +685,7 @@ const speak = async (index) => {
                   </DialogDescription>
                 </DialogHeader>
 
-                <DialogFooter> <button :click="signout">Sign Out</button> </DialogFooter>
+                <DialogFooter> <button @click="signout">Sign Out</button> </DialogFooter>
               </DialogContent>
             </Dialog>
             <Dialog>
@@ -730,8 +700,7 @@ const speak = async (index) => {
                 </DialogHeader>
 
                 <DialogFooter
-                  ><button @click="endchat">End Chat</button>
-                  <Separator orientation="vertical" />
+                  ><button @click="endChat">End Chat</button>
                   <button @click="support">Support Developer</button>
                 </DialogFooter>
               </DialogContent>
