@@ -485,8 +485,8 @@ const speak = async (index) => {
           modal_state ? 'flex' : 'hidden',
         ]"
       >
-        <div class="bg-transparent border-2 border-white/50  p-7 rounded-sm w-120 text-white">
-          <h1 class="font-black text-left text-5xl w-full mt-5 mb-10">Create A Companion</h1>
+        <div class="bg-transparent border-2 border-white/50  p-7 rounded-sm md:w-120 text-white">
+          <h1 class="font-black text-left text-4xl md:text-5xl w-full mt-5 mb-10">Create A Companion</h1>
           <div class="grid w-full items-center gap-4 mt-3">
             <Input
               v-model="name"
