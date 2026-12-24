@@ -1,76 +1,32 @@
-Here's an updated `README.md` with both donation links included:
+# Waifu Chat
 
----
+AI companion chat app built with Next.js App Router, React 19, Tailwind CSS v4 and Payload CMS (Figma Make template).
 
-````markdown
-# 💬 Waifu Chat App
+## Features
 
-A simple, emotionally aware chat app that simulates a human-like AI "waifu" (or companion) who remembers chat history and adapts responses based on mood, personality, and relationship type.
+- **Puter auth** — sign in / sign up through Puter, with a guest fallback when Puter isn't reachable
+- **Puter AI** — replies via `puter.ai.chat` with a model picker (Sonnet, Opus, GPT-5, Gemini, DeepSeek) plus an offline reply fallback
+- **Companions** — create partners with a name, personality, relationship, memory mode and default model
+- **Sessions** — sidebar lists pinned companions and recent chats; history persists locally
+- **Claude-style dark UI** — sidebar workspace, hero composer, recent cards, companion builder, voice input and spoken replies
 
-## ✨ Features
+## Routes
 
-- Dynamic personalities: Soft, Spicy, Tsundere, Loyal.
-- Memory modes: Ephemeral, Short-Term, Long-Term.
-- Relationship styles: Friend, Crush, Girlfriend, Bigsis/Mentor, Secret Admirer.
-- Fully local — your settings and chat history are saved in local storage.
-- Styled with Tailwind CSS and Vue 3 Composition API.
-- Integrated with `openrouter.ai` for AI replies.
-- Scrollable chat window with message memory.
-- Custom prompt crafting for more natural, non-robotic responses.
+| Route | Purpose |
+| --- | --- |
+| `/` | Home hero composer (shows auth screen when signed out) |
+| `/login`, `/signup` | Puter sign-in / sign-up screen |
+| `/companion` | Create a companion |
+| `/chat` | Active chat thread |
+| `/admin` | Payload admin panel |
 
-## 📦 Tech Stack
-
-- **Vue 3**
-- **Tailwind CSS**
-- **OpenRouter API** (Deepseek model)
-- **LocalStorage** for chat state
-- **Vue Sonner** for toast notifications
-
-## 🛠️ Setup
+## Scripts
 
 ```bash
-git clone https://github.com/yourusername/waifu-chat.git
-cd waifu-chat
-npm install
-npm run dev
-````
-
-## 🧠 Memory Modes
-
-* **Ephemeral**: AI does not remember previous messages.
-* **Short-Term**: AI uses current session messages only.
-* **Long-Term**: AI has access to full message history.
-
-## 📱 Personality Modes
-
-| Personality | Description                  |
-| ----------- | ---------------------------- |
-| Soft        | Gentle, nurturing            |
-| Spicy       | Teasing, playful             |
-| Tsundere    | Shy but secretly caring      |
-| Loyal       | Calm, protective, thoughtful |
-
-## 👫 Relationship Types
-
-* Friend
-* Crush
-* Girlfriend
-* Bigsis / Mentor
-* Secret Admirer
-
-## 💖 Support Me
-
-If you find this project useful or fun, consider supporting me:
-
-* ☕ [Buy Me a Coffee (USD)](https://buymeacoffee.com/Mars.shall)
-* 💳 [Support in Naira (₦) via Squad](https://pay.squadco.com/link/ULPAGQ)
-
-Your support keeps me coding and creating more cool projects.
-
-## 📄 License
-
-MIT License
-
+pnpm dev        # next dev on $PORT
+pnpm build      # payload build
+pnpm start      # production server
+pnpm format     # oxfmt
 ```
 
--
+Environment: Puter auth/AI requires network access to `https://js.puter.com/v2/`. Without it, the app falls back to guest sign-in and local demo replies.
