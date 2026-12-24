@@ -1,32 +1,102 @@
-# Waifu Chat
+<div align="center">
 
-AI companion chat app built with Next.js App Router, React 19, Tailwind CSS v4 and Payload CMS (Figma Make template).
+# 💬 Waifu Chat
 
-## Features
+**AI companions with a personality, a memory, and a model you pick.**
 
-- **Puter auth** — sign in / sign up through Puter, with a guest fallback when Puter isn't reachable
-- **Puter AI** — replies via `puter.ai.chat` with a model picker (Sonnet, Opus, GPT-5, Gemini, DeepSeek) plus an offline reply fallback
-- **Companions** — create partners with a name, personality, relationship, memory mode and default model
-- **Sessions** — sidebar lists pinned companions and recent chats; history persists locally
-- **Claude-style dark UI** — sidebar workspace, hero composer, recent cards, companion builder, voice input and spoken replies
+A dark, keyboard-friendly chat workspace where you create partners to talk to —
+each with their own name, temperament, relationship, memory mode and AI model —
+powered by [Puter](https://puter.com) and persisted entirely in your browser.
 
-## Routes
+[![License: MIT](https://img.shields.io/badge/License-MIT-e06d06?style=flat-square)](./LICENSE)
+[![Next.js](https://img.shields.io/badge/Next.js-16-0e0c0c?style=flat-square)](https://nextjs.org)
+[![React](https://img.shields.io/badge/React-19-0e0c0c?style=flat-square)](https://react.dev)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-0e0c0c?style=flat-square)](https://tailwindcss.com)
+[![Payload CMS](https://img.shields.io/badge/Payload-4-0e0c0c?style=flat-square)](https://payloadcms.com)
 
-| Route | Purpose |
-| --- | --- |
-| `/` | Home hero composer (shows auth screen when signed out) |
-| `/login`, `/signup` | Puter sign-in / sign-up screen |
-| `/companion` | Create a companion |
-| `/chat` | Active chat thread |
-| `/admin` | Payload admin panel |
+</div>
 
-## Scripts
+---
+
+## ✨ What it does
+
+- **Companions, not chats** — create partners with a name, personality
+  (Soft / Spicy / Tsundere / Loyal), relationship style, memory mode and a
+  default model. They live in the sidebar under *Partners*.
+- **Real AI, zero keys** — replies come from `puter.ai.chat` with a built-in
+  model picker: Sonnet 4.5, Opus 4.5, GPT-5, GPT-5 mini, Gemini 2.5 Flash,
+  DeepSeek V3. No API keys, no backend secrets.
+- **Follow-ups that feel human** — after a reply lands, the companion waits a
+  beat, shows typing dots again and drops a short spontaneous follow-up that
+  references your actual conversation (always in *Auto* mode, occasionally in
+  *Manual*).
+- **Memory modes** — *Ephemeral* forgets everything, *Short-Term* keeps the
+  last 12 messages, *Long-Term* keeps the whole session.
+- **Sessions & search** — every conversation is a session in the sidebar;
+  search filters partners and chats together.
+- **Voice & privacy** — mic input and spoken replies via the Web Speech APIs,
+  chat history stays in `localStorage`, and a local reply engine covers you
+  when Puter isn't reachable.
+
+<p align="center">
+  <img src="docs/screenshot.png" alt="Waifu Chat home screen" width="820" />
+</p>
+
+## 🧱 Stack
+
+| Layer      | Tech                                                        |
+| ---------- | ----------------------------------------------------------- |
+| Framework  | Next.js 16 (App Router) · React 19 · TypeScript             |
+| Styling    | Tailwind CSS v4 · custom dark theme (`#0e0c0c` + palette)   |
+| Font       | Space Grotesk (self-hosted via `next/font`)                 |
+| Auth & AI  | [Puter.js](https://docs.puter.com) — auth, chat, no keys    |
+| Content    | Payload CMS 4 (admin at `/admin`, Figma Make template)      |
+| State      | Module store + `useSyncExternalStore` (survives navigation)  |
+
+## 🚀 Quick start
 
 ```bash
-pnpm dev        # next dev on $PORT
-pnpm build      # payload build
-pnpm start      # production server
-pnpm format     # oxfmt
+pnpm install
+pnpm dev        # http://localhost:3000
 ```
 
-Environment: Puter auth/AI requires network access to `https://js.puter.com/v2/`. Without it, the app falls back to guest sign-in and local demo replies.
+Sign in with **Puter** (one tap) or continue as a guest — guests get the full
+UI with a local placeholder reply engine.
+
+| Script               | What it does                    |
+| -------------------- | ------------------------------- |
+| `pnpm dev`           | Dev server on `$PORT`           |
+| `pnpm build`         | Production build (`payload build`) |
+| `pnpm start`         | Production server               |
+| `pnpm format`        | Format with `oxfmt`             |
+
+## 🗺 Routes
+
+| Route         | Purpose                                  |
+| ------------- | ---------------------------------------- |
+| `/`           | Hero composer (auth screen when signed out) |
+| `/login` `/signup` | Puter sign-in / sign-up            |
+| `/companion`  | Create a companion                       |
+| `/chat`       | Active chat thread                       |
+| `/admin`      | Payload admin panel                      |
+
+## 📁 Structure
+
+```
+src/
+├── app/(frontend)/        # The app: workspace, auth, companion builder
+│   ├── workspace.tsx      # Shell, sidebar, composer, store, Puter wiring
+│   └── styles.css         # Theme tokens (Hallmark-stamped)
+├── app/(payload)/         # Payload admin/API (platform-managed)
+├── collections/           # Admins, Media, Folders, Tags
+└── lib/                   # Site settings + custom code helpers
+```
+
+## 🔒 Privacy
+
+Chats, companions and sessions live in your browser's `localStorage`.
+Nothing is stored server-side; Puter handles only auth and model calls.
+
+## 📄 License
+
+[MIT](./LICENSE) — free to use, remix and ship.

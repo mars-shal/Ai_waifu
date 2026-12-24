@@ -36,6 +36,7 @@ const icons = {
   exit: <><path d="M10 4H6v16h4m-1-8h12m-4-4 4 4-4 4"/></>,
   close: <path d="m6 6 12 12M18 6 6 18"/>,
   cloud: <path d="M7 18a4.5 4.5 0 0 1-.4-9A5.5 5.5 0 0 1 17.3 7.6 4 4 0 0 1 17 18Z"/>,
+  lock: <><rect x="5.5" y="10" width="13" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></>,
   check: <path d="m5 12.5 4.5 4.5L19 7.5"/>,
 } as const
 
@@ -660,52 +661,12 @@ export default function Workspace({ screen }: { screen: Screen }) {
     </div>
   }
 
-  function cardSkin(skin: number) {
-    if (skin === 0) return <div className="absolute inset-3 top-4 rounded-md bg-cream p-2"><div className="flex justify-center gap-1"><span className="h-5 w-3 rounded-xs bg-cream-ink"/><span className="h-5 w-3 rounded-xs bg-cream-ink"/></div><div className="mx-auto mt-1.5 h-1 w-12 rounded-full bg-control"/></div>
-    if (skin === 1) return <div className="absolute inset-x-4 top-4 rounded-md bg-user-bubble p-2.5 text-[6px] leading-[8px]"><p className="whitespace-nowrap font-semibold text-cream">The waypoint</p><p className="mt-1 whitespace-nowrap text-subtle">A quiet place to pick up the conversation.</p></div>
-    return <div className="absolute inset-x-3 top-4 rounded-md bg-app p-2"><div className="flex gap-1.5"><span className="h-10 w-2 rounded-xs bg-raised"/><span className="flex-1 space-y-1"><span className="block h-1.5 w-12 rounded-full bg-cream"/><span className="block h-1 w-9 rounded-full bg-control"/></span></div><div className="mt-1.5 grid grid-cols-3 gap-1">{[0, 1, 2].map(item => <span key={item} className="block h-4 rounded-xs bg-cream/85"/>)}</div></div>
-  }
-
-  function sessionCard(session: Session, index: number) {
-    return <button key={session.id} type="button" onClick={() => openSession(session.id)} className="waifu-lift cursor-pointer whitespace-nowrap rounded-xl bg-panel p-1.5 text-left ring-1 ring-divider hover:ring-control" style={{ animation: `float-in 260ms ease-out ${index * 60}ms both` }}>
-      <div className={`relative h-[108px] overflow-hidden rounded-lg ${partnerTints[index % partnerTints.length]}`}>{cardSkin(index % 3)}</div>
-      <div className="flex items-center justify-between gap-2 px-1.5 pb-1 pt-2">
-        <span className="min-w-0 flex-1 truncate text-[11px] font-medium text-ink">{session.title}</span>
-        <span className="shrink-0 text-[11px] text-muted">{formatDate(session.updatedAt)}</span>
-      </div>
-    </button>
-  }
-
-  function starterCard(card: { title: string; preset: typeof presets[number] }, index: number) {
-    return <button key={card.title} type="button" onClick={() => addPresetCompanion(card.preset)} className="waifu-lift cursor-pointer whitespace-nowrap rounded-xl bg-panel p-1.5 text-left ring-1 ring-divider hover:ring-control" style={{ animation: `float-in 260ms ease-out ${index * 60}ms both` }}>
-      <div className={`relative h-[108px] overflow-hidden rounded-lg ${partnerTints[index % partnerTints.length]}`}>{cardSkin(index % 3)}</div>
-      <div className="flex items-center justify-between gap-2 px-1.5 pb-1 pt-2">
-        <span className="min-w-0 flex-1 truncate text-[11px] font-medium text-ink">{card.title}</span>
-        <span className="shrink-0 text-[11px] text-muted">Start</span>
-      </div>
-    </button>
-  }
-
   function hero() {
-    const starters = [
-      { title: 'Yui, Soft friend', preset: presets[0] },
-      { title: 'Rin, Spicy crush', preset: presets[1] },
-      { title: 'Aki, Tsundere friend', preset: presets[2] },
-    ]
-    const cards = matchedSessions.slice(0, 3)
     return <div className="waifu-enter flex w-full flex-1 flex-col items-center justify-center overflow-y-auto px-4 py-6 sm:px-8">
       <Mascot size={56} rounded="rounded-[18px]"/>
       <h1 className="mt-4 max-w-[820px] text-center text-[30px] leading-[1.1] tracking-[-.01em] text-ink sm:text-[40px]">{phrase}</h1>
       <div className="mt-6 w-full">{composer()}</div>
-      <div className="mt-11 w-full max-w-[720px]">
-        <div className="flex items-center justify-between px-1 text-[12px]">
-          <span className="text-subtle">Recent sessions</span>
-          <button type="button" onClick={() => setShowAllSessions(true)} className="cursor-pointer rounded-md text-muted hover:text-ink">View all</button>
-        </div>
-        <div className="mt-3 grid gap-3 sm:grid-cols-3">
-          {cards.length > 0 ? cards.map((session, index) => sessionCard(session, index)) : starters.map((card, index) => starterCard(card, index))}
-        </div>
-      </div>
+      <p className="mt-6 flex items-center gap-1.5 text-[12px] text-muted"><Icon name="lock" size={13}/>Your chats stay in this browser. Nothing leaves without Puter.</p>
     </div>
   }
 
