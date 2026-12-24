@@ -60,6 +60,18 @@ pnpm install
 pnpm dev        # http://localhost:3000
 ```
 
+### Deploying to Vercel
+
+The full-stack app (with the Payload `/admin`) is deployed through Figma Make's
+**Publish** — its backend env vars are platform-owned. To host the chat app on
+**Vercel**, use the standalone frontend in [`web/`](./web):
+
+- In your Vercel project settings, set **Root Directory** to `web`
+- That's it — no environment variables needed. `web/` is a plain Next.js 16
+  app (Puter auth + AI + localStorage, no Payload), builds statically and
+  serves all five routes.
+
+
 Sign in with **Puter** (one tap) or continue as a guest — guests get the full
 UI with a local placeholder reply engine.
 
